@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Agrismart AI | Precision Plant Doctor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+<nav class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">🌿</div>
+    <div class="brand-text">
+      <h2>Agrismart AI</h2>
+      <p>AI-Powered Plant Pathology Suite</p>
+    </div>
+  </div>
+
+  <a class="nav-item active" onclick="setNav(this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Dashboard
+  </a>
+  <a class="nav-item" onclick="setNav(this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    History
+  </a>
+  <a class="nav-item" onclick="setNav(this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    Reports
+  </a>
+  <a class="nav-item" onclick="setNav(this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    Disease Library
+  </a>
+  <a class="nav-item" onclick="setNav(this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    Alerts
+  </a>
+  <a class="nav-item" onclick="setNav(this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 0 0 4.93 19.07"/><path d="M4.93 4.93A10 10 0 0 1 19.07 19.07"/></svg>
+    Settings
+  </a>
+  <a class="nav-item" onclick="setNav(this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    About
+  </a>
+
+  <div class="sidebar-bottom">
+    <div class="status-card">
+      <div class="status-label"><div class="pulse"></div> System Status</div>
+      <div class="status-value">System Ready</div>
+      <div class="status-sub">All systems operational</div>
+    </div>
+    <div class="user-card">
+      <div class="avatar">M</div>
+      <div class="user-info">
+        <div class="name">Michael</div>
+        <div class="role">Developer</div>
+      </div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;color:var(--text3)"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </div>
+</nav>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Welcome back, Michael 🌿</h1>
+      <p>Analyze plant diseases and get AI-powered insights</p>
+    </div>
+    <div class="topbar-right">
+      <div class="theme-switcher" title="Switch theme">
+        <button class="theme-btn active" onclick="setTheme('dark', this)" title="Dark">🌑</button>
+        <button class="theme-btn" onclick="setTheme('light', this)" title="Light">☀️</button>
+        <button class="theme-btn" onclick="setTheme('forest', this)" title="Forest">🌲</button>
+      </div>
+      <div class="system-badge">
+        <div class="pulse"></div> System Ready
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h5v5H3zM16 3h5v5h-5zM3 16h5v5H3z"/><path d="M21 16h-2v5h-3v-5h-2v8h7z"/></svg>
+          </div>
+          <div class="card-head-text">
+            <h3>1. Precision Scanner</h3>
+            <p>Upload or capture a plant image for AI analysis</p>
+          </div>
+        </div>
+
+        <label class="upload-zone" id="dropZone">
+          <input type="file" id="fileInput" accept="image/*">
+          <div class="upload-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h4>Drag & drop an image here</h4>
+          <p>or click to browse files</p>
+          <p style="margin-top:8px;font-size:0.68rem;color:var(--text3)">Supported: JPG, PNG, WebP &nbsp;•&nbsp; Max size 10MB</p>
+        </label>
+
+        <div id="preview-wrap">
+          <img id="preview-img" alt="Plant preview">
+          <div id="scan-bar"></div>
+        </div>
+
+        <video id="webcam-vid" autoplay playsinline></video>
+        <canvas id="snap-canvas" style="display:none"></canvas>
+
+        <div class="cam-row">
+          <button class="btn-ghost" onclick="startCamera()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Open Camera
+          </button>
+          <button class="btn-ghost" onclick="capturePhoto()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Snap Frame
+          </button>
+        </div>
+
+        <button class="btn-primary" id="analyzeBtn" onclick="runAnalysis()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:16px"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Initialize Analysis
+        </button>
+
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Your data is private and secure. Images are not stored.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="card-head-text">
+            <h3>2. Diagnostics Output</h3>
+            <p>AI analysis results will appear here</p>
+          </div>
+        </div>
+
+        <div id="diag-empty" class="diag-empty">
+          <div class="diag-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="11" cy="14" r="3"/><line x1="13.5" y1="16.5" x2="16" y2="19"/></svg>
+          </div>
+          <h4>No analysis yet</h4>
+          <p>Upload a plant image and initialize<br>analysis to see AI results.</p>
+          <div class="features-list">
+            <div class="feat-head">What you'll get</div>
+            <div class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Disease identification & confidence score
+            </div>
+            <div class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Detailed explanation of symptoms
+            </div>
+            <div class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Treatment recommendations
+            </div>
+            <div class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Prevention tips & best practices
+            </div>
+          </div>
+        </div>
+
+        <div id="diag-loading" class="loading-state" style="display:none">
+          <div class="spinner"></div>
+          <div class="loading-label" id="loading-label">⬡ CALIBRATING SENSORS...</div>
+        </div>
+
+        <div id="diag-result" class="result-content"></div>
+      </div>
+    </div>
+
+    <div class="history-card">
+      <div class="history-head">
+        <div style="display:flex;align-items:center;gap:10px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;color:var(--accent)"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <h3>Recent Analyses</h3>
+        </div>
+        <button class="btn-outline">
+          View All History
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Disease / Condition</th>
+              <th>Confidence</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr>
+              <td colspan="5">
+                <div class="table-empty">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <p>No recent analyses</p>
+                  <span>Your recent analysis history will appear here.</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:20px 0;font-size:0.72rem;color:var(--text3)">
+      © 2026 Agrismart AI &nbsp;•&nbsp; Developed by Michael [MANJK] &nbsp;•&nbsp; Version 1.0.0
+    </div>
+  </div>
+</div>
+
+<button id="chat-toggle" onclick="toggleChat()">💬</button>
+
+<div id="chat-window">
+  <div class="chat-head">
+    <div class="chat-head-info">
+      <div class="pulse"></div>
+      <span>AGRISMART COMPANION</span>
+    </div>
+    <button class="close-chat" onclick="toggleChat()">✕</button>
+  </div>
+  <div id="chat-msgs">
+    <div class="msg ai">Hello! I'm your phytopathology assistant. How can I help with your crops today?</div>
+  </div>
+  <div class="chat-foot">
+    <input id="chat-input" placeholder="Ask about treatments..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="send-btn" onclick="sendChat()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

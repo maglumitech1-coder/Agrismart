@@ -39,3 +39,9 @@ npm start
 
 - Replace `assets/logo.png` with your real logo file.
 - Replace `docs/UI-sketch.pdf` with actual design artifacts.
+
+# WHY DID I CREATE THIS ?
+* Farmers lose their crops due to plant diseases
+* Many farmers do not identify
+* limited time acess to plant disease expect 
+* 

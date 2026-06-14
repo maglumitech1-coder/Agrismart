@@ -11,13 +11,16 @@ function setNav(el) {
   el.classList.add('active');
 }
 
+// ── CONFIGURATION ──
+const CONFIG = {
+  API_KEY: "AIzaSyBcwMCyXHqOvBsOBclHDXMW6I2S3W5XBuc",
+  MODEL: "gemini-3.1-flash-lite-preview"
+};
+
 // ── FILE HANDLING ──
 let selectedFile = null;
 let currentReport = '';
 let cameraStream = null;
-
-// Add your Gemini API key here
-const GEMINI_API_KEY = 'AIzaSyCbpfQRcg9xTH_Vv_BYFZeYlnqSJGYItpQ'; 
 
 const fileInput = document.getElementById('fileInput');
 const dropZone = document.getElementById('dropZone');
@@ -77,11 +80,12 @@ function capturePhoto() {
 }
 
 // ── ANALYSIS ──
-const loadingMsgs = [
-  '⬡ CALIBRATING SENSORS...',
-  '🔬 EXTRACTING BIOMETRIC DATA...',
-  '📡 RUNNING PATHOGEN SCAN...',
-  '🧬 CROSS-REFERENCING DATABASE...'
+const loadingMsgse = [
+  '»»»» CALIBRATING SENSORS...',
+  '»»»» EXTRACTING BIOMETRIC DATA...',
+  '»»»» RUNNING PATHOGEN SCAN...',
+  '»»»» CROSS-REFERENCING DATABASE...',
+  '»»»» THE DEVELOPER COOKED..'
 ];
 
 async function runAnalysis() {
@@ -103,7 +107,7 @@ async function runAnalysis() {
   try {
     const b64 = await toBase64(selectedFile);
 
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${CONFIG.MODEL}:generateContent?key=${CONFIG.API_KEY}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -116,7 +120,7 @@ async function runAnalysis() {
               }
             },
             {
-              text: `You are a senior plant pathologist AI. Analyze this plant image and return ONLY a JSON object with these fields (no markdown, no preamble):\n{\n  "crop": "crop type",\n  "disease": "disease name or Healthy",\n  "description": "brief disease description",\n  "severity": 3,\n  "confidence": 87,\n  "causes": "brief causes",\n  "organic_treatment": "organic treatment advice",\n  "pests": "possible pests if any",\n  "pesticides": "recommended pesticides if needed"\n}`
+              text: `You are a senior plant pathologist AI be concise and accurate.  Analyze this plant image and return ONLY a JSON object with these fields (no markdown, no preamble) note rate the severity out of  10 :\n{\n  "crop": "crop type",\n  "disease": "disease name or Healthy",\n  "description": "brief disease description",\n  "severity": x,\n  "confidence": 87,\n  "causes": "brief causes",\n  "organic_treatment": "organic treatment advice",\n  "pests": "possible pests if any",\n  "pesticides": "recommended pesticides if needed"\n}`
             }
           ]
         }],
@@ -134,10 +138,13 @@ async function runAnalysis() {
 
     let report;
     try {
-      const clean = raw.replace(/```json|```/g, '').trim();
-      report = JSON.parse(clean);
-    } catch {
+      const jsonMatch = raw.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) throw new Error("No JSON object found in response.");
+      report = JSON.parse(jsonMatch[0]);
+    } catch (e) {
       report = null;
+      console.error("Parsing failed. Error:", e.message);
+      console.log("Full raw AI output:", raw);
     }
 
     clearInterval(interval);
@@ -148,7 +155,7 @@ async function runAnalysis() {
       renderReport(report);
       addHistoryRow(report);
     } else {
-      showError('Could not parse AI response. Raw: ' + raw.slice(0, 200));
+      showError('Could not parse AI response. Check the console for details.');
     }
 
   } catch (err) {
@@ -273,7 +280,7 @@ async function sendChat() {
     : `Farming/plant question: ${text}`;
 
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${CONFIG.MODEL}:generateContent?key=${CONFIG.API_KEY}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

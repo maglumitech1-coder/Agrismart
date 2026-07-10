@@ -15,3 +15,8 @@ venv/
 .DS_Store
 *.log
 uploads/
+
+#GIT 
+.firebase/
+.firebaserc
+node_modules/

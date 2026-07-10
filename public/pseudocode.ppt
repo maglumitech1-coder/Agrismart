@@ -1,0 +1,132 @@
+// ============================================
+// VOICE FARM RECORD KEEPING — PSEUDOCODE
+// ============================================
+
+// ---- STATE ----
+DECLARE recognizer = null
+DECLARE isListening = false
+DECLARE farmHistory = []   // same role as your historyData[]
+
+
+// ---- 1. NAV / VIEW SWITCHING ----
+FUNCTION showView(viewName):
+    IF viewName == "records":
+        SHOW #view-records
+        HIDE #view-dashboard
+    ELSE:
+        SHOW #view-dashboard
+        HIDE #view-records
+
+
+// ---- 2. START/STOP LISTENING ----
+FUNCTION toggleListening():
+    IF browser does not support SpeechRecognition:
+        SHOW error message "voice not supported"
+        RETURN
+
+    IF isListening:
+        recognizer.stop()
+        RETURN
+
+    recognizer = NEW SpeechRecognition()
+    recognizer.lang = "en-GH"  // or selected language
+    recognizer.interimResults = false
+
+    ON recognizer.start:
+        isListening = true
+        micButton.addClass("listening")   // reuse your pulse animation
+        transcriptBox.text = "Listening..."
+
+    ON recognizer.result(event):
+        transcript = event.results[0][0].transcript
+        transcriptBox.text = transcript
+        CALL processVoiceEntry(transcript)   // → send to AI
+
+    ON recognizer.end:
+        isListening = false
+        micButton.removeClass("listening")
+
+    recognizer.start()
+
+
+// ---- 3. SEND TRANSCRIPT TO AI (mirrors runAnalysis()) ----
+FUNCTION processVoiceEntry(transcriptText):
+    SHOW loading state on records card
+
+    prompt = "
+        You are a farm record assistant.
+        Convert this farmer's spoken sentence into ONLY JSON:
+        {
+          type: 'planting' | 'expense' | 'harvest' | 'income',
+          crop: string,
+          amount: number or null,
+          description: string
+        }
+        Sentence: " + transcriptText
+
+    response = CALL Gemini API with prompt   // same fetch() pattern as runAnalysis()
+
+    TRY:
+        parsedRecord = JSON.parse(response text)
+    CATCH:
+        SHOW error "could not understand entry"
+        RETURN
+
+    CALL showRecordPreview(parsedRecord)
+
+
+// ---- 4. SHOW PREVIEW BEFORE SAVING ----
+FUNCTION showRecordPreview(record):
+    DISPLAY record.type, record.crop, record.amount, record.description
+        in the "record-parsed" preview box
+    SHOW "Save Record" button
+    STORE record temporarily as lastParsedRecord
+
+
+// ---- 5. SAVE ON CONFIRM (mirrors addHistoryRow()) ----
+FUNCTION saveRecord():
+    IF lastParsedRecord is null: RETURN
+
+    newRow = {
+        date: today's date,
+        type: lastParsedRecord.type,
+        crop: lastParsedRecord.crop,
+        amount: lastParsedRecord.amount,
+        description: lastParsedRecord.description
+    }
+
+    farmHistory.unshift(newRow)         // add to front, like historyData
+    CALL renderRecordsTable()
+    CALL resetVoicePanel()
+
+
+// ---- 6. RENDER TABLE + TOTALS ----
+FUNCTION renderRecordsTable():
+    CLEAR #records-body
+    FOR each row IN farmHistory:
+        BUILD <tr> with date, type tag, description, amount
+        PREPEND to #records-body
+
+    totalIncome = SUM amount WHERE type == "income"
+    totalExpense = SUM amount WHERE type != "income"
+    UPDATE #stat-income, #stat-expense, #stat-total
+
+
+// ---- 7. RESET PANEL ----
+FUNCTION resetVoicePanel():
+    HIDE record preview + save button
+    CLEAR transcript box
+    lastParsedRecord = 
+    
+
+
+
+
+
+
+
+
+
+
+
+    /html/body/shreddit-app/reddit-header-large/reddit-header-action-items/header/nav/div[3]/div[1]/span[3]/create-post-entry-point-wrapper/faceplate-tracker/rpl-tooltip/a/span/span[1]/svg/path

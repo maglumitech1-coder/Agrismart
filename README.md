@@ -44,4 +44,4 @@ npm start
 * Farmers lose their crops due to plant diseases
 * Many farmers do not identify
 * limited time acess to plant disease expect 
-* 
+* Leads to low food production in ghana

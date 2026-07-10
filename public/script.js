@@ -120,7 +120,7 @@ async function runAnalysis() {
               }
             },
             {
-              text: `You are a senior plant pathologist AI be concise and accurate.  Analyze this plant image and return ONLY a JSON object with these fields (no markdown, no preamble) note rate the severity out of  10 :\n{\n  "crop": "crop type",\n  "disease": "disease name or Healthy",\n  "description": "brief disease description",\n  "severity": x,\n  "confidence": 87,\n  "causes": "brief causes",\n  "organic_treatment": "organic treatment advice",\n  "pests": "possible pests if any",\n  "pesticides": "recommended pesticides if needed"\n}`
+              text: `You are a senior plant pathologist AI be concise and accurate.  Also avoid the use of mackdown language make it plain but well spaced out  . Analyze this plant image and return ONLY a JSON object with these fields (no markdown, no preamble) note rate the severity out of  10 :\n{\n  "crop": "crop type",\n  "disease": "disease name or Healthy",\n  "description": "brief disease description",\n  "severity": x,\n  "confidence": 87,\n  "causes": "brief causes",\n  "organic_treatment": "organic treatment advice",\n  "pests": "possible pests if any",\n  "pesticides": "recommended pesticides if needed"\n}`
             }
           ]
         }],
@@ -155,7 +155,7 @@ async function runAnalysis() {
       renderReport(report);
       addHistoryRow(report);
     } else {
-      showError('Could not parse AI response. Check the console for details.');
+      showError('Could not parse AI response.');
     }
 
   } catch (err) {
@@ -286,7 +286,7 @@ async function sendChat() {
       body: JSON.stringify({
         contents: [{
           parts: [{
-            text: `You are a plant pathology assistant. Answer concisely and helpfully. ${context}`
+            text: `You are a plant pathology assistant. Answer concisely and helpfully also avoid the use of katex like * and #. ${context}`
           }]
         }]
       })
